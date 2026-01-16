@@ -1,0 +1,87 @@
+<div class="page-container">
+    <!-- Sidebar esquerda com botões -->
+    <aside class="sidebar">
+        <button (click)="obterTodosProdutos()">Obter Todos</button>
+        <button (click)="obterUmProduto()">Obter produto específico</button>
+        <button (click)="adicionarProduto()">Adicionar Produto</button>
+        <button (click)="atualizar()">Atualizar Produto</button>
+        <button (click)="deletar()">Remover Produto</button>
+    </aside>
+
+    <!-- Conteúdo central -->
+    <main class="main-content">
+        <h1 class="titulo">Gerenciamento de Produtos</h1>
+        
+        <!-- Mensagem de feedback -->
+        <div *ngIf="mensagem" class="mensagem">
+            {{ mensagem }}
+        </div>
+
+        <!-- Formulários -->
+        <div class="formularios">
+            <!-- Formulário Buscar -->
+            <div *ngIf="mostrarFormBuscar" class="form-card">
+                <h3>Buscar Produto por ID</h3>
+                <input [(ngModel)]="idParaBuscar" type="number" placeholder="ID do Produto">
+                <button (click)="obterUmProduto()">Buscar</button>
+            </div>
+
+            <!-- Formulário Adicionar -->
+            <div *ngIf="mostrarFormAdicionar" class="form-card">
+                <h3>Adicionar Produto</h3>
+                <input [(ngModel)]="novoProduto.productName" placeholder="Nome do Produto">
+                <p>Quantidade: </p>
+                <input [(ngModel)]="novoProduto.productQuantity" type="number" placeholder="Quantidade">
+                <p>Id do comprador: </p>
+                <input [(ngModel)]="novoProduto.buyerId" type="number" placeholder="ID do Comprador">
+                <input [(ngModel)]="novoProduto.expiresIn" placeholder="Data de Validade">
+                <button (click)="adicionarProduto()">Confirmar</button>
+            </div>
+
+            <!-- Formulário Atualizar -->
+            <div *ngIf="mostrarFormAtualizar" class="form-card">
+                <h3>Atualizar Produto</h3>
+                <p>Id do produto: </p>
+                <input [(ngModel)]="produtoParaAtualizar.id" type="number" placeholder="ID do Produto">
+                <input [(ngModel)]="produtoParaAtualizar.productName" placeholder="Nome do Produto">
+                <p>Quantidade: </p>
+                <input [(ngModel)]="produtoParaAtualizar.productQuantity" type="number" placeholder="Quantidade">
+                <p>Id do comprador: </p>
+                <input [(ngModel)]="produtoParaAtualizar.buyerId" type="number" placeholder="ID do Comprador">
+                <input [(ngModel)]="produtoParaAtualizar.expiresIn" placeholder="Data de Validade">
+                <button (click)="atualizar()">Confirmar</button>
+            </div>
+
+            <!-- Formulário Deletar -->
+            <div *ngIf="mostrarFormDeletar" class="form-card">
+                <h3>Remover Produto</h3>
+                <p>Id do produto: </p>
+                <input [(ngModel)]="idParaDeletar" type="number" placeholder="ID do Produto">
+                <button (click)="deletar()">Confirmar Remoção</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Área de resultados à direita -->
+    <aside class="resultado">
+        <div *ngIf="produtos.length > 0">
+            <h3>Todos os Produtos</h3>
+            <div *ngFor="let produto of produtos" class="produto-card">
+                <p><strong>Id:</strong> {{produto.id}}</p>
+                <p><strong>Nome:</strong> {{produto.productName}}</p>
+                <p><strong>Quantidade:</strong> {{produto.productQuantity}}</p>
+                <p><strong>Validade:</strong> {{produto.expiresIn}}</p>
+            </div>
+        </div>
+
+        <div *ngIf="produtoSelecionado">
+            <h3>Produto Selecionado</h3>
+            <div class="produto-card">
+                <p><strong>ID:</strong> {{ produtoSelecionado.id }}</p>
+                <p><strong>Nome:</strong> {{ produtoSelecionado.productName }}</p>
+                <p><strong>Quantidade:</strong> {{ produtoSelecionado.productQuantity }}</p>
+                <p><strong>Validade:</strong> {{ produtoSelecionado.expiresIn }}</p>
+            </div>
+        </div>
+    </aside>
+</div>
