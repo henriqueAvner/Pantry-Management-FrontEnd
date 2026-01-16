@@ -16,6 +16,8 @@ Sistema de gerenciamento de produtos para despensa, desenvolvido com Angular 21.
 - **Vitest 4.0** - Testes unitários
 - **Angular Router** - Roteamento da aplicação
 - **HttpClient** - Comunicação com API
+- **JSON Server** - API REST mockada para desenvolvimento
+- **Concurrently** - Execução paralela de múltiplos comandos
 
 ---
 
@@ -39,12 +41,21 @@ cd Pantry-Management-FrontEnd
 npm install
 ```
 
-### Executar a Aplicação
-
-Para iniciar o servidor de desenvolvimento:
+### Executar a Aplicação e a API JSON Server simultaneamente:
 
 ```bash
 npm start
+```
+
+Isso iniciará:
+- **Frontend**: Angular dev server em `http://localhost:4200/` com hot reload automático
+- **API**: JSON Server em `http://localhost:3000/` com dados do arquivo `API/db.json`
+
+#### Opções Adicionais
+
+Se preferir executar apenas o servidor API:
+```bash
+npm run server
 ```
 
 A aplicação estará disponível em `http://localhost:4200/`. As mudanças no código são refletidas automaticamente no navegador.
@@ -98,7 +109,8 @@ O serviço `ProdutoService` comunica com a API para realizar operações CRUD:
 
 - `obterTodos()` - Busca todos os produtos
 - `obterPorId(id)` - Busca um produto específico
-- `adicionar(produto)` - Cria novo produto
+- `adicionar(produto)` Angular + JSON Server em paralelo |
+| `npm run server` | Inicia apenas o JSON Server
 - `atualizar(produto)` - Atualiza um produto existente
 
 ---
@@ -139,11 +151,38 @@ Os arquivos compilados serão armazenados no diretório `dist/`.
 ---
 
 ## 🔌 Configuração da API
+### JSON Server
 
-A aplicação se conecta a uma API local via `HttpClient`. Configure o endpoint da API no arquivo `src/environments/environment.ts`:
+A aplicação utiliza **JSON Server** para simular uma API REST durante o desenvolvimento. O servidor é configurado através do arquivo `json-server.json`:
+
+```json
+{
+  "port": 3000,
+  "host": "0.0.0.0",
+  "watch": true,
+  "cors": true
+}
+```
+
+### Endpoints Disponíveis
+
+A API funciona como um servidor REST completo baseado no arquivo `API/db.json`:
+
+- `GET /products` - Lista todos os produtos
+- `GET /products/:id` - Obtém um produto específico
+- `POST /products` - Cria novo produto
+- `PUT /products/:id` - Atualiza um produto
+- `DELETE /products/:id` - Deleta um produto
+
+### Configuração do Endpoint
+
+O endpoint da API é configurado em `src/environments/environment.ts`:
 
 ```typescript
 export const API_PATH = 'http://localhost:3000/';
+```
+
+Para alterar o servidor da API (ex: produção), modifique o arquivo `src/environments/environment.prod.ts`.ort const API_PATH = 'http://localhost:3000/';
 ```
 
 ---
